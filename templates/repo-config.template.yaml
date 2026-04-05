@@ -1,0 +1,41 @@
+id: my-service
+name: My Service
+path: /absolute/path/to/repo
+kind: backend
+languages:
+  - typescript
+frameworks:
+  - nestjs
+package_manager: pnpm
+commands:
+  install: pnpm install
+  dev: pnpm dev
+  lint: pnpm lint
+  typecheck: pnpm typecheck
+  test: pnpm test
+  build: pnpm build
+entrypoints:
+  - src/main.ts
+domain:
+  summary: >-
+    One paragraph on business responsibility and critical workflows.
+architecture:
+  style: modular monolith
+  patterns:
+    - controller-service-repository
+integrations:
+  depends_on:
+    - other-repo-id
+  external:
+    - stripe
+deployment:
+  environment: gcp
+  targets:
+    - cloud-run
+approval:
+  require_for:
+    - migrations
+    - dependency-upgrades
+notes:
+  - Subtle constraint agents should respect.
+skill_path: skills/repos/my-service.md

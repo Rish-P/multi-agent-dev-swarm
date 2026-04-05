@@ -1,0 +1,26 @@
+version: 1
+org_name: local-org
+skills:
+  org:
+    - skills/org/master-guardrail.md
+  agents:
+    backend: skills/agents/backend.md
+    frontend: skills/agents/frontend.md
+    qa: skills/agents/qa.md
+    infra: skills/agents/infra.md
+    docs: skills/agents/docs.md
+    release: skills/agents/release.md
+tools:
+  shell: true
+  git: true
+  gcloud: false
+approval:
+  require_for:
+    - deploy
+    - git-push
+    - migration
+    - dependency-upgrade
+execution:
+  max_parallel_agents: 4
+  default_plan_only: false
+  write_execution_reports: true
